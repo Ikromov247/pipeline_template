@@ -1,0 +1,51 @@
+name: test_rollback
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    
+    steps:
+    - name: Clone git repo to server 
+      uses: actions/checkout@v4
+      timeout-minutes: 1
+  
+    - name: Create .env file
+      run: |
+        echo "COMMID_ID=${GITHUB_SHA}" >> .env
+    
+    - name: Backup the current container
+      run: docker commit test_rollback test_rollback_backup || true
+      
+    - name: Build new image without cache
+      run: docker compose -f docker-compose.yml build
+    
+    - name: Stop and backup the current container
+      # it avoids port conflict at the cost of brief downtime.
+      run: docker stop test_rollback || true
+
+    - name: Run the new container
+      run: docker compose -f docker-compose.yml up -d
+    
+
+    - name: Remove current container
+      if: ${{ success() }}
+      run: |
+        docker rm test_rollback || true
+
+    - name: Start the new container
+      if: ${{ success() }}
+      run: docker rename test_rollback_test test_rollback
+
+    - name: Remove the new container in case of failure
+      if: ${{ failure() }}
+      run: |
+        docker stop test_rollback_test || true
+        docker rm test_rollback_test || true
+    
+    - name:  Redeploy the old container 
+      if: ${{ failure() }}
+      run: docker run -d --name test_rollback  test_rollback_backup
