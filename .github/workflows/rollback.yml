@@ -31,7 +31,7 @@ jobs:
       run: docker compose -f docker-compose.yml up -d
 
     - name: Run tests
-      run: python3 test.py || exit_code=$?
+      run: python3 test.py || exit_code=?
       continue-on-error: true
 
     - name: Check test results
