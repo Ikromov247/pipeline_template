@@ -1,4 +1,7 @@
-services:  
+services:
+  # the container names are appended with word _test
+  # so they do not conflict with the deployed containers during deployment.
+  # if the test container passes tests, its suffix will be removed 
   test_rollback_test:
     build: 
       context: .

@@ -18,16 +18,23 @@ jobs:
         echo "COMMID_ID=${GITHUB_SHA}" >> .env
     
     - name: Backup the current container
+      # backup the container early so that we dont lose a working container due to errors
       run: docker commit test_rollback test_rollback_backup || true
       
-    - name: Build new image without cache
+    - name: Build new image 
+      # the new image will be built using cache. 
+      # Image ancestry conflict is not a problem
+      # because the current container's image is already backed up.
       run: docker compose -f docker-compose.yml build
     
     - name: Stop and backup the current container
-      # it avoids port conflict at the cost of brief downtime.
+      # since the containers need the same port number, 
+      # stopping the current container
+      # avoids port conflict at the cost of brief downtime.
       run: docker stop test_rollback || true
 
     - name: Run the new container
+      # run the new container to test it
       run: docker compose -f docker-compose.yml up -d
 
     - name: Run tests
@@ -36,6 +43,8 @@ jobs:
       run: python3 test.py
     
     - name: Check test results
+      # if the previous step succeeds, continue
+      # else, exit with code 1 (which means failure)
       run: |
         if [[ "${{ steps.run-tests.outcome }}" != "success" ]]; then
           echo "Tests failed"
@@ -46,6 +55,7 @@ jobs:
         
 
     - name: Remove current container
+      # success() steps get executed if the tests succeed
       if: ${{ success() }}
       run: |
         docker rm test_rollback || true
@@ -55,6 +65,7 @@ jobs:
       run: docker rename test_rollback_test test_rollback
 
     - name: Remove the new container in case of failure
+      # failure() steps get executed if the tests fail
       if: ${{ failure() }}
       run: |
         docker stop test_rollback_test || true
