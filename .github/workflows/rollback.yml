@@ -29,7 +29,23 @@ jobs:
 
     - name: Run the new container
       run: docker compose -f docker-compose.yml up -d
-    
+
+    - name: Run tests
+      run: | 
+        python3 test.py
+        exit_code=$?
+        echo "exit_code=$exit_code" >> $GITHUB_ENV
+      continue-on-error: true
+
+    - name: Check test results
+      run: |
+        if [ ${{ env.exit_code }} -ne 0 ]; then
+          echo "Tests failed, raising error."
+          exit 1
+        else
+          echo "Tests passed."
+        fi
+        echo $exit_code
 
     - name: Remove current container
       if: ${{ success() }}
