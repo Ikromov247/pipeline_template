@@ -1,7 +1,7 @@
 name: test_rollback
 on:
   push:
-    branches: [ main ]
+    branches: [ placeholder ]
   workflow_dispatch:
 
 jobs:
