@@ -3,7 +3,7 @@ services:
   # so they do not conflict with the deployed containers during deployment.
   # if the test container passes tests, its suffix will be removed 
   test_rollback_test:
-    build: 
+    build:
       context: .
       dockerfile: Dockerfile
     container_name: test_rollback_test
@@ -14,5 +14,5 @@ services:
       test: ["CMD-SHELL", "curl -f http://localhost:PORT/healthcheck"]
       interval: 10s
       timeout: 3m
-      retries: 10
+      retries: 18
       start_period: 30s
