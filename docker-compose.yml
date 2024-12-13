@@ -8,6 +8,9 @@ services:
       dockerfile: Dockerfile
     container_name: test_rollback_test
     environment:
+      # you can add env vars and secrets here.
+      # HOWEVER you should know that managing secrets this way is not secure
+      # since they will be stored in _plain text_ in container configuration file. 
       - COMMIT_ID=${COMMID_ID}
     
     healthcheck:
