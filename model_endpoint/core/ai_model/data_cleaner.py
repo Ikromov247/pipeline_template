@@ -4,5 +4,5 @@ from typing import Dict
 
 
 class DataCleaner:
-    def __init__(self, df: pd.DataFrame, is_train:bool=True):
+    def __init__(self, is_train:bool=True):
         pass

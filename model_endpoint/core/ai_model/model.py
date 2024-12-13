@@ -12,7 +12,7 @@ from sklearn.metrics import mean_squared_error, r2_score, mean_absolute_percenta
 from core.ai_model.model_config import load_model_config
 from structure_models.models import PredictionOutput, PredictionInput, TrainingInput
 from core.ai_model.data_cleaner import DataCleaner
-from model_endpoint.core.ai_model.data_processor import DataProcessor
+from core.ai_model.data_processor import DataProcessor
 
 
 
@@ -21,6 +21,7 @@ class ModelClass:
         self.path = path
         self.model = self._load_model()
         self.processor = DataProcessor()
+        self.cleaner = DataCleaner()
 
         # load model configurations
         self.target_column = None
@@ -57,13 +58,10 @@ class ModelClass:
         return train_df, test_df
 
     def _prepare_train_data(self, data:pd.DataFrame)->tuple:
-        cleaner = DataCleaner(df=data, is_train=True)
-        cleaner.clean_data()
-        cleaner.remove_invalid_records()
-        data = cleaner.create_output_files()
-        data = self.processor.preprocess_data(data)
+        data = self.cleaner.clean_data(data)
 
         train, test = self._create_train_test_split(data)
+        
         x_train = train[self.feature_columns]
         y_train = train[self.target_column]
         x_test = test[self.feature_columns]
@@ -71,10 +69,7 @@ class ModelClass:
         return x_train, y_train, x_test, y_test
     
     def _prepare_inference_data(self, data:pd.DataFrame):
-        cleaner = DataCleaner(df=data, is_train=False)
-        cleaner.clean_data()
-        cleaner.remove_invalid_records()
-        data = cleaner.create_output_files()
+        data = self.cleaner.clean_data(data)
         data = self.processor.preprocess_data(data)
         return data
     
@@ -85,15 +80,11 @@ class ModelClass:
         r2 = r2_score(y_true, y_pred)
         mape = mean_absolute_percentage_error(y_true, y_pred)
         
-        # Create feature importance dictionary
-        feature_importance = dict(zip(self.feature_columns, self.model.coef_))
         return {
             'mse': mse,
             'rmse': rmse,
             'r2': r2,
-            'mape': mape,
-            'coefficients': feature_importance,
-            'intercept': self.model.intercept_
+            'mape': mape
         }
 
     def train(self, data):
@@ -107,7 +98,6 @@ class ModelClass:
         y_pred = self.model.predict(x_test)
         eval_results = self.evaluate(y_true=y_test, y_pred=y_pred)
         self._save_model()
-        
         return eval_results
     
     def predict(self, data:PredictionInput) -> PredictionOutput:
