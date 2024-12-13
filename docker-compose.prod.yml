@@ -4,5 +4,5 @@
 
 services:
   test_rollback_test:
-    container_name: test_rollback
+    container_name: test_rollback_test
   

@@ -1,0 +1,12 @@
+# Pin exact dependency versions to prevent breaking changes
+# This ensures your code works consistently across environments
+pandas==2.2.3
+scikit-learn==1.5.2
+fastapi==0.112.0
+pydantic==2.8.2
+uvicorn==0.30.5
+requests==2.32.3
+
+# this is bad
+loguru
+python-dotenv
