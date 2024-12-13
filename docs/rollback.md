@@ -12,7 +12,7 @@ First complication is that when docker compose builds containers from the same c
 </p>
 
 <p>Second, our containers need to have a consistent name and port to communicate with other containers. I worked around the name conflict by appending container name with "_test"
-in the compose file. For example, if the container in production is "model_api", during deployment it will be "model_api_test".
+in the compose file. For example, if the container in production is "model_api", during deployment the new container's name will be "model_api_test".
  After the new container passes the tests, the old container is removed, and the new container is deployed with old container's name. </p>
 
  <p>Third problem is port conflict. I wanted to apply the same solution as with name conflict, but I could not find a neat way to change a container's port. 
