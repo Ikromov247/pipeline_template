@@ -14,7 +14,7 @@ Refer to this repository if you want to understand current deployments or develo
 <h2> TODO list </h2> 
 <ul>
     <li> Break down compose files to use compose override functionality. <a href="https://docs.docker.com/compose/how-tos/multiple-compose-files/merge">reference</a> ✅ </li>
-    <li> Add a fastAPI skeleton as a template</li>
+    <li> Add a fastAPI skeleton as a template from <a href="https://github.com/eightBEC/fastapi-ml-skeleton">this repo</a></li>
     <li> Add documentation for power generation and anomaly detection projects</li>
     <li> Set up docs website using <a href="https://github.com/squidfunk/mkdocs-material">mkdocs</a></li>
 </ul>
