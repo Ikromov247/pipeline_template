@@ -25,7 +25,7 @@ jobs:
       # the new image will be built using cache. 
       # Image ancestry conflict is not a problem
       # because the current container's image is already backed up.
-      run: docker compose -f docker-compose.yml build
+      run: docker compose -f docker-compose.base.yml -f docker-compose.prod.yml build
     
     - name: Stop and backup the current container
       # since the containers need the same port number, 
@@ -35,7 +35,7 @@ jobs:
 
     - name: Run the new container
       # run the new container to test it
-      run: docker compose -f docker-compose.yml up -d
+      run: docker compose -f docker-compose.base.yml -f docker-compose.prod.yml up -d
 
     - name: Run tests
       id: run-tests
@@ -73,5 +73,5 @@ jobs:
     
     - name:  Redeploy the old container 
       if: ${{ failure() }}
-      run: docker run -d --name test_rollback  test_rollback_backup
+      run: docker compose -f docker-compose.base.yml -f docker-compose.rollback.yml up -d
  

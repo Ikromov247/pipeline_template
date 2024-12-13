@@ -1,0 +1,9 @@
+# This is a compose file used for rolling back to the old container version.
+# The only part different from deployment is that it uses the backup image to build the container
+# It extends the base compose file: docker compose -f docker-compose.base.yml -f docker-compose.rollback.yml up -d
+
+services:
+  test_rollback_test:
+    image: test_rollback_backup:latest
+    container_name: test_rollback
+  

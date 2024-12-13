@@ -25,6 +25,6 @@ I create this backup image using
 
 since it preserves the environment variables. For redeploying the old container in case of test failure, I use docker compose with backup image as its base: 
 
-`docker compose -f docker-compose.base.yml -f docker-compose.override.image.yml up -d`
+`docker compose -f docker-compose.base.yml -f docker-compose.rollback.yml up -d`
 
 </p>
