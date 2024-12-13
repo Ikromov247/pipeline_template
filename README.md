@@ -5,13 +5,14 @@ Refer to this repository if you want to understand current deployments or develo
 
 </h2>
 <ol>
-    <li> Simple deployment with an example [workflow file](.github/workflows/simple.yml)</li>
-    <li> [Rollback explanation](docs/rollback.md) with an example [workflow file](.github/workflows/rollback.yml)</li>
+    <li> Simple deployment with an example <a href=".github/workflows/simple.yml">workflow file</a></li>
+    <li> <a href="docs/rollback.md">Rollback explanation</a>
+     with an example <a href=".github/workflows/rollback.yml">workflow file</a></li>
 </ol>
 
 <h2> TODO list </h2> 
 <ul>
-    <li> Break down compose files to use compose override functionality. [reference](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/) </li>
+    <li> Break down compose files to use compose override functionality. <a href="https://docs.docker.com/compose/how-tos/multiple-compose-files/merge">reference</a> </li>
     <li> Add a fastAPI skeleton as a template</li>
     <li> Add documentation for power generation and anomaly detection projects</li>
 </ul>
