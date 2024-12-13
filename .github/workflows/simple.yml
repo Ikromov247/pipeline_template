@@ -37,7 +37,7 @@ jobs:
                 docker rm $(docker ps -q --filter name=container_name) || true
                 
             - name: Build a new container
-              run: docker compose -f docker-compose.yml  up -- build
+              run: docker compose -f docker-compose.base.yml -f docker-compose.prod.yml up -- build
               timeout-minutes: 20
             
             # use one of these healthcheck methods depending on your implementation.
@@ -47,4 +47,4 @@ jobs:
             
             # this step assumes you have set up healthcheck in the compose file
             - name: Use docker's native healthcheck 
-              run: docker compose wait service_name 
+              run:  docker compose -f docker-compose.base.yml -f docker-compose.prod.yml wait service_name 

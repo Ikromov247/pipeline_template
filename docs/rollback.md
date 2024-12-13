@@ -1,6 +1,6 @@
 <h2> Rollback </h2>
 
- ![Rollback flowchart](assets/img/rollback_flowchart.png)
+ ![Rollback flowchart](../assets/img/rollback_flowchart.png)
 
 <p>The underlying purpose of rollback deployment is to minimize deployment downtimes. It achieves this by testing the new container before deploying and 
 backing up the previous container for rollback. </p>

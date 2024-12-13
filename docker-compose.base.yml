@@ -1,0 +1,70 @@
+# This is a base compose file that contains configuration 
+# that will not change across different deployment types and environments
+# There will be additional compose files that extend it and add custom configuration
+
+
+# Docker Compose assigns project names automatically based on the parent directory.
+# This project name becomes a prefix for all project components (images, volumes, networks).
+# Example: In a project directory called "deployment_docs", a volume named "test_volume" becomes "deployment_docs-test_volume"
+# Consider setting an explicit project name to better track your project's components.
+name: deployment_docs
+
+services:
+  # the container names are appended with word _test
+  # so they do not conflict with the deployed containers during deployment.
+  # if the test container passes tests, its suffix will be removed 
+  test_rollback_test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: test_rollback_test
+    environment:
+      # you can add env vars and secrets here.
+      # HOWEVER you should know that managing secrets this way is not secure
+      # since they will be stored in _plain text_ in container configuration file. 
+      - COMMIT_ID=${COMMID_ID}
+    
+    volumes:
+      # if you save a file inside /app/data in the container,
+      # it will also be in test_volume container.
+      # when the same volume is mounted on several containers,
+      # its contents can be accessed by all of those containers. 
+      - test_volume:/app/data
+
+    networks:
+      - external_network
+      - local_network
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:PORT/healthcheck"]
+      interval: 10s
+      timeout: 3m
+      retries: 18
+      start_period: 30s
+  
+  extra:
+    image: python:3.10
+    container_name: extra
+
+    networks:
+      - local_network
+      - external_network
+
+    volumes:
+
+      - test_volume:/app/data
+
+volumes:
+  test_volume:
+
+networks:
+  # external network enables communication between all containers on the same host machine.
+  # the containers can send requests to one another using container name as hostname.
+  # ex: inside test_tollbal_test container: curl http://another_container/healthcheck
+  external_network_test: # the external network name has to be unique across the host machine.
+    external: true
+  
+  # local network enables communication for
+  # containers inside the compose project
+  local_network_test:
+    driver: bridge
