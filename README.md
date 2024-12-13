@@ -6,6 +6,7 @@ As of November 2024, it is only for rollback.
 > I won't be focusing on syntax here except when it is important to understand the deployment logic. 
 
 <h2> Rollback </h2>
+
  ![Rollback flowchart](assets/img/rollback_flowchart.png)
 
 <p>The underlying purpose of rollback deployment is to minimize deployment downtimes. It achieves this by testing the new container before deploying and 
