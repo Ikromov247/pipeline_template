@@ -8,4 +8,4 @@ COPY requirements.txt .
 
 RUN pip3 install --no-cache-dir -r requirements.txt
 
-ENTRYPOINT [ "python3", "./app/main.py"]
+ENTRYPOINT [ "python3", "./pipeline_skeleton/main.py"]

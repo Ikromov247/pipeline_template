@@ -23,6 +23,7 @@ services:
       # HOWEVER you should know that managing secrets this way is not secure
       # since they will be stored in _plain text_ in container configuration file. 
       - COMMIT_ID=${COMMID_ID}
+      - ENDPOINT_PORT=8010
     
     volumes:
       # if you save a file inside /app/data in the container,
@@ -31,6 +32,17 @@ services:
       # its contents can be accessed by all of those containers. 
       - test_volume:/app/data
 
+    expose:
+      - 8010
+    ports:
+      # Port Mapping format: outside_port:internal_port
+      - "9010:8010"
+      # This maps port 9010 on your host machine to port 8010 in the container. This matters for two key reasons:
+      # 1. Containers in the same network communicate using 
+      ## the internal port (8010), while external requests must use the host port (9010)
+      # 2. If port 9010 is already taken on your host machine, you can simply change it here
+      ##  without modifying your application code, which likely references the internal port (8010)
+    
     networks:
       - external_network
       - local_network
@@ -52,17 +64,7 @@ services:
 
     volumes:
       - test_volume:/app/data
-    expose:
-      - 8010
-    ports:
-      # Port Mapping format: outside_port:internal_port
-      - "9010:8010"
-      # This maps port 9010 on your host machine to port 8010 in the container. This matters for two key reasons:
-      # 1. Containers in the same network communicate using 
-      ## the internal port (8010), while external requests must use the host port (9010)
-      # 2. If port 9010 is already taken on your host machine, you can simply change it here
-      ##  without modifying your application code, which likely references the internal port (8010)
-    
+
     logging:
       # configurations to control logging file for this container
       driver: json-file

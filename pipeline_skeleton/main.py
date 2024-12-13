@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from endpoints.router import api_router
 from core.event_handlers import start_app_handler, stop_app_handler
 
-PORT = os.environ.get("ENDPOINT_PORT", 5020)
+PORT = os.environ.get("ENDPOINT_PORT", 8010)
 
 
 def get_api_app() -> FastAPI:

@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException, status
 from starlette.requests import Request
 
 from structure_models.models import TrainingInput
-from model_endpoint.core.ai_model.model import ModelClass
+from pipeline_skeleton.core.ai_model.model import ModelClass
 
 router = APIRouter()
 

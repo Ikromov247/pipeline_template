@@ -9,7 +9,7 @@ from fastapi import FastAPI
 from loguru import logger
 
 from core.config import DEFAULT_MODEL_PATH
-from model_endpoint.core.ai_model.model import ModelClass
+from pipeline_skeleton.core.ai_model.model import ModelClass
 
 
 def _startup_model(app: FastAPI) -> None:
