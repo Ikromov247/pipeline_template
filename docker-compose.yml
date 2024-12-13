@@ -9,3 +9,10 @@ services:
     container_name: test_rollback_test
     environment:
       - COMMIT_ID=${COMMID_ID}
+    
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:PORT/healthcheck"]
+      interval: 10s
+      timeout: 3m
+      retries: 10
+      start_period: 30s
