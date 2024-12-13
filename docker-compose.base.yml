@@ -51,20 +51,38 @@ services:
       - external_network
 
     volumes:
-
       - test_volume:/app/data
+    expose:
+      - 8010
+    ports:
+      # Port Mapping format: outside_port:internal_port
+      - "9010:8010"
+      # This maps port 9010 on your host machine to port 8010 in the container. This matters for two key reasons:
+      # 1. Containers in the same network communicate using 
+      ## the internal port (8010), while external requests must use the host port (9010)
+      # 2. If port 9010 is already taken on your host machine, you can simply change it here
+      ##  without modifying your application code, which likely references the internal port (8010)
+    
+    logging:
+      # configurations to control logging file for this container
+      driver: json-file
+      options:
+        max-file: "5"
+        max-size: "10m"
 
 volumes:
   test_volume:
 
+
 networks:
-  # external network enables communication between all containers on the same host machine.
-  # the containers can send requests to one another using container name as hostname.
-  # ex: inside test_tollbal_test container: curl http://another_container/healthcheck
-  external_network_test: # the external network name has to be unique across the host machine.
+  # External network allows containers across different projects on the host machine to communicate
+  # Containers can reach each other using container names as hostnames
+  # Example: From container 'test_tollbal_test': curl http://another_container:internal_port/healthcheck
+  external_network_test:  # The name must be unique across the entire host machine
     external: true
   
-  # local network enables communication for
-  # containers inside the compose project
+  # Local network enables communication only between containers
+  # within this specific compose project
+  # Example: From container 'test_tollbal_test': curl http://extra:internal_port/healthcheck
   local_network_test:
     driver: bridge
