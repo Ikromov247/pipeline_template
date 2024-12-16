@@ -29,5 +29,5 @@ def predict(
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=e.__class__.__name__,
-            message=traceback.format_exc()
+            message=repr(e)
         )
