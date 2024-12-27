@@ -7,3 +7,4 @@ from starlette.datastructures import Secret
 # DEFAULT_MODEL_PATH = config("DEFAULT_MODEL_PATH")
 # the model is saved in the container volume 
 DEFAULT_MODEL_PATH ="/app/data/model.joblib"
+VOLUME_PATH="/app/data"

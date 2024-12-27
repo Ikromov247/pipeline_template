@@ -4,13 +4,14 @@ During startup, you can load the model and start a database connection (depening
 """
 
 from typing import Callable
+import os
+import logging
 
 from fastapi import FastAPI
-from loguru import logger
 
-from core.config import DEFAULT_MODEL_PATH
+from core.config import DEFAULT_MODEL_PATH, VOLUME_PATH
 from pipeline_skeleton.core.ai_model.model import ModelClass
-
+from core.logging_config import setup_logger
 
 def _startup_model(app: FastAPI) -> None:
     # load model during startup.
@@ -19,8 +20,13 @@ def _startup_model(app: FastAPI) -> None:
     app.state.model = model_instance
 
 def _startup_database(app: FastAPI) -> None:
-    """start a database connection"""
+    """start a database connection if needed"""
     pass
+
+def _initialize_logger():
+    log_file_path = os.path.join(VOLUME_PATH, "logs" , "app.log")
+    os.makedirs(log_file_path, exist_ok=True)
+    setup_logger(log_file_path=log_file_path, console_log_level=logging.INFO) # switch to logging.DEBUG when debugging
 
 
 def _shutdown_model(app: FastAPI) -> None:
@@ -29,7 +35,7 @@ def _shutdown_model(app: FastAPI) -> None:
 
 def start_app_handler(app: FastAPI) -> Callable:
     def startup() -> None:
-        logger.info("Running app start handler.")
+        _initialize_logger()
         _startup_model(app)
 
     return startup
@@ -37,7 +43,6 @@ def start_app_handler(app: FastAPI) -> Callable:
 
 def stop_app_handler(app: FastAPI) -> Callable:
     def shutdown() -> None:
-        logger.info("Running app shutdown handler.")
         _shutdown_model(app)
 
     return shutdown
