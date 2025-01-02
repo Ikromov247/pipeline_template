@@ -21,6 +21,8 @@ def _startup_model(app: FastAPI) -> None:
 
 def _startup_database(app: FastAPI) -> None:
     """start a database connection if needed"""
+    # database_engine = dbconnect()
+    # app.state.engine = database_engine # this lets you access the engine from anywhere in the app. 
     pass
 
 def _initialize_logger():

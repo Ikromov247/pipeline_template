@@ -27,8 +27,12 @@ jobs:
             
             # example: bash script to create an environment variable 
             # the deployment container can access this variable via compose file
+            
+            # you can also add secrets to the env file for docker compose to access
             - name: Create .env file # start with '-' to indicate a new step
-              run: echo "COMMID_ID=${GITHUB_SHA}" >> .env 
+              run: |
+                echo "COMMID_ID=${GITHUB_SHA}" >> .env
+                echo "API_KEY=${{ secrets.API_KEY }}" >> .env
 
             - name: Stop and remove old containers
               run: | # add for multi-line commands. 

@@ -21,13 +21,11 @@ def predict(
         # run prediction
         output = model.predict(input_data)
         
-        # return output
         return output
     
     except Exception as e:
         # return error response with details about the error.
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=e.__class__.__name__,
-            message=repr(e)
+            detail=e.__class__.__name__
         )
