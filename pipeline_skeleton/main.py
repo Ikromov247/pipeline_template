@@ -24,4 +24,4 @@ app = get_api_app()
 if __name__=="__main__":
     """Initialize the endpoint"""
     print("Started the pipeline server")
-    uvicorn.run("main:app", host="0.0.0.0", port=PORT, reload=True)
+    uvicorn.run("main:app", host="0.0.0.0", port=PORT, reload=False)
